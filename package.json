@@ -1,0 +1,41 @@
+{
+  "name": "survey-app",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "npm@11.20.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "dev": "concurrently -k -n api,web -c blue,green npm:dev:api npm:dev:web",
+    "dev:web": "ng serve",
+    "dev:api": "tsx watch --exclude ./server/data server/index.ts"
+  },
+  "dependencies": {
+    "@angular/cdk": "22.2.7",
+    "@angular/common": "22.2.6",
+    "@angular/compiler": "22.2.6",
+    "@angular/core": "22.2.6",
+    "@angular/forms": "22.2.6",
+    "@angular/platform-browser": "22.2.6",
+    "@angular/router": "22.2.6",
+    "rxjs": "~7.8.0",
+    "survey-angular-ui": "3.2.7",
+    "survey-core": "3.2.7",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "22.2.7",
+    "@angular/cli": "22.2.7",
+    "@angular/compiler-cli": "22.2.6",
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.3",
+    "@types/node": "24.10.1",
+    "concurrently": "9.2.1",
+    "cors": "2.8.5",
+    "express": "5.1.0",
+    "prettier": "^3.8.1",
+    "tsx": "4.20.6",
+    "typescript": "~6.0.2"
+  }
+}

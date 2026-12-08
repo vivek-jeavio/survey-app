@@ -1,0 +1,22 @@
+@use 'styles/tripod-theme';
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f9f5f2; /* same as the tripod page, so loading/error states match */
+  color: #161616;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.error {
+  color: #e60a3e;
+}

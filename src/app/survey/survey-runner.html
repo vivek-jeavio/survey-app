@@ -1,0 +1,37 @@
+@if (error()) {
+  <p class="page error">{{ error() }}</p>
+} @else if (model(); as m) {
+  <div class="runner tripod-page">
+    <div class="tripod-card">
+      <header class="tripod-header">
+        <img src="images/tripod-logo.png" alt="Tripod Survey" width="107" height="61" />
+      </header>
+
+      @if (locales().length > 1 && !completed()) {
+        <div class="tripod-lang">
+          <select
+            aria-label="Language / Idioma"
+            [value]="locale()"
+            (change)="changeLanguage($any($event.target).value)"
+          >
+            @for (code of locales(); track code) {
+              <option [value]="code" [selected]="code === locale()">{{ languages[code] }}</option>
+            }
+          </select>
+        </div>
+      }
+
+      <survey [model]="m" />
+
+      @if (submitFailed()) {
+        <div class="tripod-retry">
+          <button type="button" (click)="retrySubmit()">
+            {{ locale() === 'es' ? 'Intentar de nuevo' : 'Try again' }}
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+} @else {
+  <p class="page">Loading survey…</p>
+}

@@ -1,0 +1,316 @@
+/* Qualtrics "tripod" skin for the SurveyJS fill page (survey-core 3.x).
+   Loaded after survey-core.min.css (angular.json) via styles.scss. Everything is scoped to .tripod-page.
+   Pairs with src/app/survey/tripod-theme.ts (the SurveyJS theme object). */
+
+.tripod-page {
+  /* colours measured from the live Qualtrics page */
+  --tripod-teal: #009a8e;
+  --tripod-teal-dark: #00857a;
+  --tripod-ink: #525252;
+  --tripod-choice: #f0f0f0;
+  --tripod-choice-hover: #e3e3e3;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 0 16px 48px;
+  background: #f9f5f2;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--tripod-ink);
+}
+
+/* White card with soft shadow (Qualtrics #SkinContent) */
+.tripod-card {
+  max-width: 960px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 0 0 5px 5px;
+  box-shadow: 0 0 20px #ccc;
+}
+
+/* Teal banner with the logo (Qualtrics #Header) */
+.tripod-header {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px 5px 0 0;
+  /* Banner from public/images; teal shows while it loads */
+  background:
+    url('/images/tripod-header-bg.png') no-repeat center / cover,
+    var(--tripod-teal);
+  color: #fff;
+}
+.tripod-header img {
+  max-height: 76px;
+  max-width: 60%;
+  display: block;
+}
+/* Language picker, top right inside the card */
+.tripod-lang {
+  display: flex;
+  justify-content: flex-end;
+  padding: 24px 24px 0;
+}
+.tripod-lang select {
+  font: inherit;
+  font-size: 1.15rem;
+  color: var(--tripod-ink);
+  min-width: 195px;
+  padding: 3px 8px;
+  border: 2px solid #525252;
+  border-radius: 0;
+  background: #fff;
+}
+
+/* "Try again" after a failed submit */
+.tripod-page .tripod-retry {
+  display: flex;
+  justify-content: center;
+  padding: 0 24px 25px;
+}
+.tripod-page .tripod-retry button {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--sjs-primary-forecolor, #fff);
+  background: var(--sjs-primary-backcolor, #009a8e);
+  border: 0;
+  border-radius: 4px;
+  padding: 12px 32px;
+  cursor: pointer;
+}
+.tripod-page .tripod-retry button:hover {
+  background: var(--sjs-primary-backcolor-dark, #00857a);
+}
+
+/* ---------- SurveyJS internals ---------- */
+.tripod-page .sd-root-modern {
+  background: transparent;
+}
+/* --static (simple pages) and --responsive (pages with matrix tables) */
+.tripod-page .sd-body.sd-body--static,
+.tripod-page .sd-body.sd-body--responsive {
+  max-width: none;
+  padding: 16px 24px 25px;
+}
+/* no inner frames: questions sit directly on the white card, like Qualtrics */
+.tripod-page .sd-question--with-frame {
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  background: transparent;
+}
+.tripod-page .sd-page__content {
+  padding: 0;
+}
+.tripod-page .sd-question__header {
+  margin: 13px 0 0; /* title sits ~86px below the banner, as in Qualtrics */
+  padding: 0;
+}
+.tripod-page .sd-question__title {
+  color: var(--tripod-teal);
+  font-weight: 400;
+  font-size: 1.4rem;
+  line-height: 1.35;
+}
+.tripod-page .sd-html {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* Native audio player under the question text */
+.tripod-page .sjs-audio {
+  display: block;
+  margin-top: -16px; /* cancel SurveyJS's 16px gap: player sits directly under the question text */
+  width: 375px; /* same size as the Qualtrics player */
+  height: 68px;
+  max-width: 100%;
+}
+
+/* Single-choice answers in a row (No / Maybe / Yes) shown as big grey buttons */
+.tripod-page .sd-selectbase--row {
+  display: flex;
+  gap: 12px;
+  margin-top: 31px;
+  padding: 0 12px;
+}
+.tripod-page .sd-selectbase--row .sd-selectbase__item {
+  flex: 1 1 0;
+  margin: 0;
+  padding: 0;
+}
+.tripod-page .sd-selectbase--row .sd-selectbase__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 72px;
+  padding: 12px;
+  border-radius: 2px;
+  background: var(--tripod-choice);
+  color: var(--tripod-ink);
+  font-size: 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.tripod-page .sd-selectbase--row .sd-selectbase__label:hover {
+  background: var(--tripod-choice-hover);
+}
+.tripod-page .sd-selectbase--row .sd-radio__decorator {
+  display: none; /* the whole box is the button */
+}
+.tripod-page .sd-selectbase--row .sd-item__control-label {
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  text-align: center;
+  width: auto;
+  flex: 0 1 auto;
+}
+.tripod-page .sd-selectbase--row .sd-radio--checked .sd-selectbase__label,
+.tripod-page .sd-selectbase--row .sd-checkbox--checked .sd-selectbase__label {
+  background: var(--tripod-teal);
+  color: #fff;
+}
+/* multi-select rows keep their checkbox so students know they can pick several */
+.tripod-page .sd-selectbase--row .sd-checkbox__decorator {
+  margin-right: 8px;
+  background: #fff;
+}
+.tripod-page .sd-selectbase--row .sd-checkbox--checked .sd-checkbox__svg use {
+  fill: var(--tripod-teal); /* tick visible on the white box */
+}
+.tripod-page .sd-selectbase--row .sd-selectbase__label:has(input:focus-visible) {
+  outline: 3px solid #f0b429;
+  outline-offset: 2px;
+}
+
+/* ---------- Matrix tables (HS / MD / UE surveys) ---------- */
+.tripod-page .sd-question--table + .sd-question--table,
+.tripod-page .sd-row + .sd-row .sd-question--table {
+  margin-top: 32px;
+}
+.tripod-page .sd-question:not(.sd-question--mobile) .sd-matrix__table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+}
+.tripod-page .sd-question:not(.sd-question--mobile) .sd-matrix__table th,
+.tripod-page .sd-question:not(.sd-question--mobile) .sd-matrix__table td {
+  width: auto; /* SurveyJS sets 10000px "auto-width" columns; neutralise */
+  min-width: 0;
+  padding: 8px 6px;
+}
+.tripod-page .sd-question:not(.sd-question--mobile) .sd-matrix__table thead td:first-child,
+.tripod-page .sd-question:not(.sd-question--mobile) .sd-matrix__table td.sd-table__cell--row-text {
+  width: 35%;
+  border-right: 1px solid #d4d4d4;
+  padding: 8px 18px 8px 0;
+}
+.tripod-page .sd-question:not(.sd-question--mobile) .sd-matrix__table thead tr {
+  border-bottom: 1px solid #d4d4d4;
+}
+.tripod-page .sd-matrix__table .sd-table__cell--header {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--tripod-ink);
+  text-align: center;
+  vertical-align: bottom;
+  /* Shield against app-wide table styles (e.g. th { white-space: nowrap; background: … }),
+     which made long Spanish labels overlap. Labels wrap between words. */
+  white-space: normal;
+  background: transparent;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  line-height: 1.3;
+}
+.tripod-page .sd-matrix__table .sd-table__cell--row-text {
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--tripod-ink);
+}
+.tripod-page .sd-matrix__table .sd-radio__decorator {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #6f6f6f;
+}
+.tripod-page .sd-matrix__table .sd-radio--checked .sd-radio__decorator {
+  background: var(--tripod-teal);
+  box-shadow: inset 0 0 0 1px var(--tripod-teal);
+}
+.tripod-page .sd-matrix__table .sd-item__control:focus-visible + .sd-radio__decorator {
+  outline: 3px solid #f0b429;
+  outline-offset: 2px;
+}
+
+/* Next / Complete: teal, bottom right */
+.tripod-page .sd-footer.sd-body__navigation {
+  display: flex;
+  justify-content: flex-end;
+  padding: 85px 0 0; /* the survey body already adds 24px on the sides */
+}
+.tripod-page .sd-navigation__next-btn,
+.tripod-page .sd-navigation__complete-btn {
+  min-width: 0;
+  padding: 10px 26px;
+  border: none;
+  border-radius: 3px;
+  box-shadow: none;
+  background: var(--tripod-teal);
+  color: #fff;
+  font-size: 1.15rem;
+}
+.tripod-page .sd-navigation__next-btn .sd-action__title,
+.tripod-page .sd-navigation__complete-btn .sd-action__title {
+  color: #fff;
+  font-weight: 400;
+  font-size: inherit;
+  padding: 0;
+}
+.tripod-page .sd-navigation__next-btn:hover,
+.tripod-page .sd-navigation__complete-btn:hover {
+  background: var(--tripod-teal-dark);
+}
+
+/* Phones: slightly smaller buttons and text */
+@media (max-width: 560px) {
+  .tripod-page {
+    padding: 0 0 32px;
+  }
+  .tripod-card {
+    border-radius: 0;
+  }
+  .tripod-header {
+    height: 72px;
+    border-radius: 0;
+  }
+  .tripod-lang {
+    padding: 16px 16px 0;
+  }
+  .tripod-lang select {
+    min-width: 0;
+  }
+  .tripod-page .sd-body.sd-body--static {
+    padding: 12px 16px 16px;
+  }
+  .tripod-page .sd-page__content {
+    padding: 0;
+  }
+  .tripod-page .sd-question__title {
+    font-size: 1.2rem;
+  }
+  .tripod-page .sd-selectbase--row {
+    gap: 8px;
+    margin-top: 28px;
+    padding: 0;
+  }
+  .tripod-page .sd-selectbase--row .sd-selectbase__label {
+    min-height: 60px;
+    font-size: 1.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tripod-page .sd-selectbase--row .sd-selectbase__label {
+    transition: none;
+  }
+}
