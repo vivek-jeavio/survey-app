@@ -1,24 +1,64 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, DestroyRef, effect, inject, input, signal, untracked } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, input, signal, untracked } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Model, type CompleteEvent, type ITheme } from 'survey-core';
 import { SurveyModule } from 'survey-angular-ui';
-// Spanish button texts and error messages (Next, Complete, "Please answer..."). English is built in.
+// Button texts and error messages (Next, Complete, "Please answer...") for every language in the
+// converted surveys. English is built in.
 import 'survey-core/i18n/spanish';
+// import 'survey-core/i18n/portuguese-br';
+// import 'survey-core/i18n/simplified-chinese'; // Mandarin (Qualtrics "MAN"/"ZH-S")
+// import 'survey-core/i18n/traditional-chinese'; // Cantonese (Qualtrics "CAN")
+// import 'survey-core/i18n/philippines'; // Tagalog/Filipino, locale code "fil"
+// import 'survey-core/i18n/arabic';
+// import 'survey-core/i18n/korean';
+// import 'survey-core/i18n/ukrainian';
+// import 'survey-core/i18n/french';
+// import 'survey-core/i18n/japanese';
+// import 'survey-core/i18n/haitian-creole'; // in the 7Cs Focused NoDem surveys
 import { loadErrorMessage, SurveyApi } from './survey-api';
 import { attachAudioPlayer, attachRequestResponse } from './survey-audio';
 import { tripodTheme } from './tripod-theme';
 
 const progressKey = (id: string) => `survey-progress-${id}`;
 /**
- * Languages the app supports, with their names shown in the picker. Survey JSON may contain other
- * translations (converted from Qualtrics); those are ignored.
+ * Languages the app supports, with their names shown in the picker (each in its own language).
+ * This covers every language in the converted Qualtrics surveys; the picker only lists the ones a
+ * given survey actually has. Remove an entry to stop offering that language.
  */
-const LANGUAGES = { en: 'English', es: 'Español' } as const;
+const LANGUAGES = {
+  en: 'English',
+  es: 'Español',
+  // 'pt-br': 'Português (Brasil)',
+  // 'zh-cn': '中文（简体）',
+  // 'zh-tw': '中文（繁體）',
+  // fil: 'Filipino',
+  // ar: 'العربية',
+  // ko: '한국어',
+  // uk: 'Українська',
+  // fr: 'Français',
+  // ja: '日本語',
+  // ht: 'Kreyòl ayisyen',
+} as const;
 type Language = keyof typeof LANGUAGES;
 
-/** Returns a supported language code, or 'en' for anything else (missing, "fr", typos...). */
+/** Right-to-left languages: the card is mirrored for these. */
+const RTL: ReadonlySet<string> = new Set(['ar']);
+
+/** Texts this component shows itself (SurveyJS translates its own buttons). Other languages: English. */
+const TEXTS = {
+  en: {
+    retry: 'Try again',
+    submitError: 'Could not submit your response. Check your connection and try again.',
+  },
+  es: {
+    retry: 'Intentar de nuevo',
+    submitError: 'No se pudo enviar tu respuesta. Revisa tu conexión y vuelve a intentarlo.',
+  },
+} as const;
+
+/** Returns a supported language code, or 'en' for anything else (missing, "xx", typos...). */
 function toLanguage(code: string | null | undefined): Language {
   return code && Object.hasOwn(LANGUAGES, code) ? (code as Language) : 'en';
 }
@@ -54,6 +94,10 @@ export class SurveyRunner {
   );
   /** Supported languages this survey has, e.g. ['en', 'es']; the picker shows when there are two. */
   protected readonly locales = signal<Language[]>([]);
+  /** 'rtl' for Arabic, so the card reads right to left. */
+  protected readonly dir = computed(() => (RTL.has(this.locale()) ? 'rtl' : 'ltr'));
+  /** Retry button and submit-error texts in the current language. */
+  protected readonly text = computed(() => TEXTS[this.locale() as keyof typeof TEXTS] ?? TEXTS.en);
 
   constructor() {
     inject(DestroyRef).onDestroy(() => {
@@ -126,7 +170,7 @@ export class SurveyRunner {
 
         m.onComplete.add((sender, options) => this.submit(id, sender.data, options));
 
-        // Only English and Spanish; a survey without Spanish text falls back to English
+        // Offer the supported languages this survey has; anything else falls back to English
         const used = m.getUsedLocales();
         this.locales.set(
           (Object.keys(LANGUAGES) as Language[]).filter((l) => l === 'en' || used.includes(l)),
@@ -153,11 +197,7 @@ export class SurveyRunner {
         this.completed.set(true);
       },
       error: () => {
-        options.showSaveError(
-          this.locale() === 'es'
-            ? 'No se pudo enviar tu respuesta. Revisa tu conexión y vuelve a intentarlo.'
-            : 'Could not submit your response. Check your connection and try again.',
-        );
+        options.showSaveError(this.text().submitError);
         this.submitFailed.set(true);
       },
     });

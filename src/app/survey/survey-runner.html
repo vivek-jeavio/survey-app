@@ -2,7 +2,7 @@
   <p class="page error">{{ error() }}</p>
 } @else if (model(); as m) {
   <div class="runner tripod-page">
-    <div class="tripod-card">
+    <div class="tripod-card" [attr.dir]="dir()">
       <header class="tripod-header">
         <img src="images/tripod-logo.png" alt="Tripod Survey" width="107" height="61" />
       </header>
@@ -26,7 +26,7 @@
       @if (submitFailed()) {
         <div class="tripod-retry">
           <button type="button" (click)="retrySubmit()">
-            {{ locale() === 'es' ? 'Intentar de nuevo' : 'Try again' }}
+            {{ text().retry }}
           </button>
         </div>
       }
